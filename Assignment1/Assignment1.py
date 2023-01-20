@@ -11,9 +11,21 @@ common = life_expectancy[life_expectancy['Year'] == 2018].merge(gdp, on=['Code',
 
 # Drop unneccesary columns
 common = common.drop(labels=["Year", "417485-annotations"], axis=1)
-
-print(common)
+plt.show()
 
 # Creating graph
 plot = common.plot.scatter(x = 'GDP per capita', y='Life expectancy', c='DarkBlue')
-plt.show()
+
+
+#Qb)
+mean_lifeexpect = common['Life expectancy'].mean() #72.63192771084339
+std_dev = common['Life expectancy'].std() #7.772032526613781
+morethanonestd = common[common['Life expectancy'] > mean_lifeexpect+std_dev]
+
+#Qc)
+mean_lifeexpect = common['Life expectancy'].mean() #72.63192771084339
+std_dev_life = common['Life expectancy'].std() #7.772032526613781
+mean_gdp = common['GDP per capita'].mean() #19030.64579457831
+std_dev_gdp = common['GDP per capita'].std() #20286.783468991805
+
+
