@@ -1,5 +1,4 @@
 import pandas
-import numpy
 import matplotlib.pyplot as plt
 
 # Loading the csv files into DataFrames
@@ -16,7 +15,6 @@ plt.show()
 # Creating graph
 plot = common.plot.scatter(x = 'GDP per capita', y='Life expectancy', c='DarkBlue')
 
-
 #Qb)
 mean_lifeexpect = common['Life expectancy'].mean() #72.63192771084339
 std_dev = common['Life expectancy'].std() #7.772032526613781
@@ -27,5 +25,13 @@ mean_lifeexpect = common['Life expectancy'].mean() #72.63192771084339
 std_dev_life = common['Life expectancy'].std() #7.772032526613781
 mean_gdp = common['GDP per capita'].mean() #19030.64579457831
 std_dev_gdp = common['GDP per capita'].std() #20286.783468991805
+high_life = common[common['Life expectancy'] > mean_lifeexpect]
+high_life_low_gdp = high_life[high_life['GDP per capita'] < mean_gdp]
 
-
+#Qd)
+mean_lifeexpect = common['Life expectancy'].mean() #72.63192771084339
+std_dev_life = common['Life expectancy'].std() #7.772032526613781
+mean_gdp = common['GDP per capita'].mean() #19030.64579457831
+std_dev_gdp = common['GDP per capita'].std() #20286.783468991805
+high_gdp = common[common['GDP per capita'] > mean_gdp]
+high_gdp_low_life = high_gdp[high_gdp['Life expectancy'] < mean_lifeexpect]
