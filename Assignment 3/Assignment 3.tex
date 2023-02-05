@@ -1,0 +1,283 @@
+\documentclass{article}
+
+\usepackage[english]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{parskip}
+\usepackage{graphicx}
+
+% Margins
+\usepackage[top=2.5cm, left=3cm, right=3cm, bottom=4.0cm]{geometry}
+
+% custom footers and headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{}
+\chead{}
+\rhead{}
+\lfoot{Assignment 3}
+\cfoot{}
+\rfoot{Page \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\usepackage{multicol}
+\usepackage{tikz}
+
+% code listing settings
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{framecolour}{rgb}{0.81,0.81,0.77}
+
+\lstdefinestyle{mystyle}{
+    aboveskip={1.0\baselineskip},
+    belowskip={1.0\baselineskip},
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color[rgb]{0.627,0.126,0.941},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    %numbers=left,
+    frame=single,
+    rulecolor=\color{framecolour},
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+%%%%%%%%%%%%%%%%%
+%     Title     %
+%%%%%%%%%%%%%%%%%
+\title{DAT405 Assignment 5 -- Group 112}
+\author{Oliver Eliasson - (8 hrs) \\[2pt]William Körner - (8 hrs)\\[2pt]Simon Andersson - (8 hrs)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+%%%%%%%%%%%%%%%%%
+%   Problem 1   %
+%%%%%%%%%%%%%%%%%
+\section*{Problem 1a & b}
+The following code was written to produce the scatter plot and 2D histogram.
+
+% code from http://rosettacode.org/wiki/Fibonacci_sequence#Python
+\begin{lstlisting}[label={list:first},language=Python,caption=plot and 2D histogram.]
+#Creating scatter plot
+plt.scatter(x = phi, y= psi, s=0.5)
+plt.title('Distribution of phi and psi combinations')
+plt.xlabel("Phi")
+plt.ylabel("Psi")
+plt.show()
+
+# Creating 2D-histogram
+plt.hist2d(phi, psi, bins=int(len(phi)/100))
+plt.title('2D-histogram for the distribution of phi and psi combinations')
+plt.xlabel('Phi')
+plt.ylabel('Psi')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=7cm]{Samples/Q1_2dhisto.png}
+    \includegraphics[width=7cm]{Samples/Q1_sctr.png}
+    
+    \caption{2D histogram}
+    \label{fig:2D histogram}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%
+%   Problem 2a   %
+%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Problem 2a}
+Trying different values of K resulted in several different clusters with different levels of accuracy. In order to optimize the number of clusters an elbow graph was used with inertia on the y-axis and Nr of clusters on the x-axis. The inertia is a measurement of the average distance between each data point and its assigned centroid. The result was an optimum K-value of 3.
+
+\begin{lstlisting}[label={list:first},language=Python,caption=plot and 2D histogram.]
+# Choosing k = 3
+means = []
+inertias = []
+
+for k in range(1,10):
+    kmeans = KMeans(n_clusters = k)
+    kmeans.fit(data)
+    means.append(k)
+    inertias.append(kmeans.inertia_)
+
+
+#Generating elbow plot
+plt.plot(means,inertias)
+plt.xlabel("Nr of clusters")
+plt.ylabel("Inertia")
+
+plt.show()
+
+kn = KneeLocator(means, inertias, curve='convex', direction='decreasing')
+print(f"The elbow is located at", kn.knee) #3
+
+plot_kmeams = KMeans(n_clusters= 3)
+label = plot_kmeams.fit_predict(df)
+
+plt.scatter(data[:, 0], data[:, 1], c=label, s=6, cmap='viridis')
+plt.ylabel('psi')
+plt.xlabel('phi')
+plt.title(f'Kmeans plot with nr of clusters: 3')
+plt.show()
+\end{lstlisting}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=7cm]{Samples/Q2_elbow.png}
+    \includegraphics[width=7cm]{Samples/Q2_Kmeans.png}
+    \caption{2D histogram}
+    \label{fig: The elbow graph and resulting scatter plot}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%
+%   Problem 2b   %
+%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Problem 2b}
+Below is the scatter plot resulting from the 3 clusters. Since a K-means plot always uses all data points, a lot of noise is included. We can see that the yellow cluster includes all psi angles from -180 to +180 and thereby generalizes a lot. Especially since we already know from the data that we have a variety of residues spanning that area. 
+
+Another flaw with this presentation is the line between the purple and green clusters. Using this model to identify a residue by its phi and psi angle would result in a large number of false values in that area. 
+
+If you were to look at the scatter plot without any information about the data behind it you would probably find it reasonably accurate.
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=15cm]{Samples/Q2_Kmeans.png}
+    \caption{2D histogram}
+    \label{fig: Scatter plot with 3 clusters}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%
+%   Problem 3a i & ii   %
+%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Problem 3a i, ii and 3b}
+Using DBSCAN we can see clearly the data is quite noisy with a lot of outliers (light blue colored data points in Figure 4). Using a low value for the minimum number of samples in the neighborhood will allow DBSCAN to capture small, densely packed groups of data points, which might not be identified as clusters with a higher value. This is useful when the data set contains distinct, tightly packed subgroups that are of interest. If the goal is to identify broad patterns and trends in the data, a higher value for the minimum number of samples in the neighborhood will help to identify larger, more general clusters. The choice of the minimum number of samples in the neighborhood for a point to be considered as a core point in DBSCAN should be made based on the specific needs of the data analysis and the goals of the analysis and since we lack knowledge in the specific subject it would be suitable to get input from an expert before drawing any conclusions.
+
+The epsilon parameter determines the reach of the neighborhood around each data point and plays a crucial role in defining the structure of the clusters that are formed. A low value for epsilon will result in smaller neighborhoods and more clusters being formed, while a high value will result in larger neighborhoods and fewer clusters. If the data set contains many small, densely packed clusters, a low value for epsilon will allow DBSCAN to identify these clusters and separate them from each other. A higher value of epsilon will result in larger, broader clusters.
+
+Compared to K-means clustering the DBSCAN model will allow us to filter out noise. Resulting in more accurate predictions if the data is specific.
+
+The optimum values we found for epsilon and min samples respectively are 10 and 100. This results in separated clusters with margins in between and it also includes the cluster to the far right in the figures with high phi angles.
+\begin{lstlisting}[label={list:first},language=Python,caption=Code used for scatter plots]
+eps= 10
+min_samples= 100
+
+dbscan = DBSCAN(eps = eps, min_samples= min_samples)
+dbscan.fit(data)
+predicted = dbscan.fit_predict(data)
+
+plt.scatter(data[:,0], data[:,1], c=predicted, cmap='Paired', s=10)
+plt.title(f'Epsilon ={eps} Min samples = {min_samples}')
+plt.xlabel('phi')
+plt.ylabel('psi')
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=5cm]{Samples/Q3_e5_s50.png}
+    \includegraphics[width=5cm]{Samples/Q3_e5_s100.png}
+    \includegraphics[width=5cm]{Samples/Q3_e5_s150.png}
+    \includegraphics[width=5cm]{Samples/Q3_e10_s50.png}
+    \includegraphics[width=5cm]{Samples/Q3_e10_s100.png}
+    \includegraphics[width=5cm]{Samples/Q3_e10_s150.png}
+    \includegraphics[width=5cm]{Samples/Q3_e15_s50.png}
+    \includegraphics[width=5cm]{Samples/Q3_e15_s100.png}
+    \includegraphics[width=5cm]{Samples/Q3_e15_s150.png}
+    \caption{Scatter plots of the result from different epsilons and min samples using DBSCSAN}
+    \label{fig: Scatter plot with 3 clusters}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%
+%   Problem 3ci   %
+%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Problem 3c}
+Using the optimum values of min samples and epsilon we found in 3a we found 2910 outliers which is almost 10 percent of the data points provided. Plotted in the bar chart below we can see that the GLY residue has the largest amount of outliers.
+\begin{lstlisting}[label={list:first},language=Python,caption=Code used to display the bar chart in Figure 5 = data[dbscan.labels_ == -1]
+outliers_df = pd.DataFrame(outliers, columns=['phi', 'psi'])
+result = pd.merge(check_df, outliers_df, on=['phi', 'psi'], how='inner')
+counts = result['residue name'].value_counts()
+colors = np.array([(np.random.rand(), np.random.rand(), np.random.rand()) for i in range(len(counts))])
+counts.plot.bar(color=colors, legend=False)
+plt.ylabel('Count')
+plt.xlabel('Residue name')
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=10cm]{Samples/Q3_barchart.png}
+    \caption{Bar chart that shows how often each of the amino acid residue types are outliers}
+    \label{fig: Scatter plot with 3 clusters}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%
+%   Problem 4   %
+%%%%%%%%%%%%%%%%%
+\newpage
+\section*{Problem 4}
+From the plots below we can see that the PRO residue is represented in two of the clusters from the DBSCAN plot. 
+\begin{lstlisting}[label={list:first},language=Python,caption=Code used to display the bar chart in Figure 5 = data[dbscan.labels_ == -1]
+ Loading data into a Pandas DataFrame
+df = pd.read_csv('data_assignment3.csv')
+df = df[df['residue name'] == 'PRO']
+df = df[['phi', 'psi']]
+
+phi = np.array(df['phi'])
+psi = np.array(df['psi'])
+data = np.column_stack((phi,psi))
+
+eps= 10
+min_samples= 10
+
+dbscan = DBSCAN(eps = eps, min_samples= min_samples)
+dbscan.fit(data)
+predicted = dbscan.fit_predict(data)
+
+plt.scatter(data[:,0], data[:,1], c=predicted, cmap='Paired', s=10)
+plt.title(f'Epsilon ={eps} Min samples = {min_samples}')
+plt.xlabel('phi')
+plt.ylabel('psi')
+plt.show()
+
+\end{lstlisting}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=7cm]{Samples/Q4_sctr_plt.png}
+    \includegraphics[width=7cm]{Samples/Q3_e10_s100.png}
+    \caption{Left plot represents PRO residue and the right is the DBSCAN plot from problem 3}
+    \label{fig: Scatter plot with 3 clusters}
+\end{figure}
+
+
+
+
+\end{document}
