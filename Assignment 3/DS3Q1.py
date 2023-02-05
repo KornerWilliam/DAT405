@@ -9,12 +9,12 @@ df = pd.read_csv('data_assignment3.csv')
 phi = np.array(df['phi'])
 psi = np.array(df['psi'])
 
-# Creating scatter plot
-# plt.scatter(x = phi, y= psi, s=0.5)
-# plt.title('Distribution of phi and psi combinations')
-# plt.xlabel("Phi")
-# plt.ylabel("Psi")
-# plt.show()
+#Creating scatter plot
+plt.scatter(x = phi, y= psi, s=0.5)
+plt.title('Distribution of phi and psi combinations')
+plt.xlabel("Phi")
+plt.ylabel("Psi")
+plt.show()
 
 # Creating 2D-histogram
 plt.hist2d(phi, psi, bins=int(len(phi)/100))

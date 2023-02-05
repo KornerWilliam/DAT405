@@ -39,7 +39,9 @@ plot_kmeams = KMeans(n_clusters= 3)
 label = plot_kmeams.fit_predict(df)
 
 plt.scatter(data[:, 0], data[:, 1], c=label, s=6, cmap='viridis')
-
+plt.ylabel('psi')
+plt.xlabel('phi')
+plt.title(f'Kmeans plot with nr of clusters: 3')
 plt.show()
 
 
